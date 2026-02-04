@@ -1,0 +1,124 @@
+/* css/sidebar.css */
+:root {
+    --primary: #4e54c8;
+    --secondary: #8f94fb;
+    --accent: #ff6b6b;
+    --success: #28a745;
+    --warning: #ffc107;
+    --info: #17a2b8;
+}
+
+.sidebar {
+    background: linear-gradient(to bottom, var(--primary), var(--secondary));
+    color: white;
+    min-height: 100vh;
+    box-shadow: 3px 0 10px rgba(0,0,0,0.1);
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 250px;
+    z-index: 1000;
+    overflow-y: auto;
+}
+
+.sidebar a {
+    color: white;
+    text-decoration: none;
+    display: block;
+    padding: 12px 15px;
+    border-radius: 5px;
+    margin: 5px 0;
+    transition: all 0.3s;
+    border-left: 3px solid transparent;
+}
+
+.sidebar a:hover, .sidebar a.active {
+    background: rgba(255,255,255,0.1);
+    border-left: 3px solid white;
+}
+
+.sidebar .nav {
+    flex-direction: column;
+}
+
+.sidebar-header {
+    padding: 20px;
+    text-align: center;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    margin-bottom: 15px;
+}
+
+.sidebar-header h4 {
+    margin-bottom: 5px;
+    font-weight: 700;
+}
+
+.sidebar-header p {
+    opacity: 0.8;
+    margin-bottom: 0;
+}
+
+/* Main content adjustment for fixed sidebar */
+.main-content {
+    margin-left: 250px;
+    padding: 20px;
+    min-height: 100vh;
+    background-color: #f8f9fa;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .sidebar {
+        width: 70px;
+        overflow: hidden;
+    }
+    
+    .sidebar .menu-text {
+        display: none;
+    }
+    
+    .sidebar-header h4,
+    .sidebar-header p {
+        display: none;
+    }
+    
+    .sidebar-header {
+        padding: 15px 10px;
+    }
+    
+    .sidebar a {
+        text-align: center;
+        padding: 15px 10px;
+    }
+    
+    .sidebar i {
+        margin-right: 0;
+        font-size: 1.2rem;
+    }
+    
+    .main-content {
+        margin-left: 70px;
+    }
+}
+
+/* For very small screens */
+@media (max-width: 576px) {
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+    }
+    
+    .main-content {
+        margin-left: 0;
+    }
+    
+    .sidebar .menu-text {
+        display: inline;
+    }
+    
+    .sidebar-header h4,
+    .sidebar-header p {
+        display: block;
+    }
+}
